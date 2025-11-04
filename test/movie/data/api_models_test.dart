@@ -37,6 +37,7 @@ void main() {
       expect(model.rating, isNull);
       expect(model.directors, isEmpty);
       expect(model.stars, isEmpty);
+      expect(model.genres, isEmpty);
     });
 
     test('fromJson handles complete data', () {
@@ -47,6 +48,7 @@ void main() {
         'plot': 'When their evil enemy resurfaces after 16 years...',
         'primaryImage': {'url': 'https://example.com/default.jpg'},
         'rating': {'aggregateRating': 8.2, 'voteCount': 130652},
+        'genres': ['Action', 'Adventure'],
         'directors': [
           {'id': 'nm0000759', 'displayName': 'Paul Thomas Anderson'},
         ],
@@ -64,6 +66,8 @@ void main() {
       expect(model.primaryImage?.url, 'https://example.com/default.jpg');
       expect(model.rating?.aggregateRating, 8.2);
       expect(model.rating?.voteCount, 130652);
+      expect(model.genres.length, 2);
+      expect(model.genres, ['Action', 'Adventure']);
       expect(model.directors.length, 1);
       expect(model.directors.first.displayName, 'Paul Thomas Anderson');
       expect(model.stars.length, 1);

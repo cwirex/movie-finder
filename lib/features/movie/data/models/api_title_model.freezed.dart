@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ApiTitleModel {
 
- String get id; String get primaryTitle; int? get startYear; String? get plot; ApiImageModel? get primaryImage; ApiRatingModel? get rating; List<ApiPersonModel> get directors; List<ApiPersonModel> get stars;
+ String get id; String get primaryTitle; int? get startYear; String? get plot; ApiImageModel? get primaryImage; ApiRatingModel? get rating; List<String> get genres; List<ApiPersonModel> get directors; List<ApiPersonModel> get stars;
 /// Create a copy of ApiTitleModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ApiTitleModelCopyWith<ApiTitleModel> get copyWith => _$ApiTitleModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApiTitleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.primaryTitle, primaryTitle) || other.primaryTitle == primaryTitle)&&(identical(other.startYear, startYear) || other.startYear == startYear)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.primaryImage, primaryImage) || other.primaryImage == primaryImage)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.directors, directors)&&const DeepCollectionEquality().equals(other.stars, stars));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApiTitleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.primaryTitle, primaryTitle) || other.primaryTitle == primaryTitle)&&(identical(other.startYear, startYear) || other.startYear == startYear)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.primaryImage, primaryImage) || other.primaryImage == primaryImage)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.genres, genres)&&const DeepCollectionEquality().equals(other.directors, directors)&&const DeepCollectionEquality().equals(other.stars, stars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,primaryTitle,startYear,plot,primaryImage,rating,const DeepCollectionEquality().hash(directors),const DeepCollectionEquality().hash(stars));
+int get hashCode => Object.hash(runtimeType,id,primaryTitle,startYear,plot,primaryImage,rating,const DeepCollectionEquality().hash(genres),const DeepCollectionEquality().hash(directors),const DeepCollectionEquality().hash(stars));
 
 @override
 String toString() {
-  return 'ApiTitleModel(id: $id, primaryTitle: $primaryTitle, startYear: $startYear, plot: $plot, primaryImage: $primaryImage, rating: $rating, directors: $directors, stars: $stars)';
+  return 'ApiTitleModel(id: $id, primaryTitle: $primaryTitle, startYear: $startYear, plot: $plot, primaryImage: $primaryImage, rating: $rating, genres: $genres, directors: $directors, stars: $stars)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ApiTitleModelCopyWith<$Res>  {
   factory $ApiTitleModelCopyWith(ApiTitleModel value, $Res Function(ApiTitleModel) _then) = _$ApiTitleModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String primaryTitle, int? startYear, String? plot, ApiImageModel? primaryImage, ApiRatingModel? rating, List<ApiPersonModel> directors, List<ApiPersonModel> stars
+ String id, String primaryTitle, int? startYear, String? plot, ApiImageModel? primaryImage, ApiRatingModel? rating, List<String> genres, List<ApiPersonModel> directors, List<ApiPersonModel> stars
 });
 
 
@@ -65,7 +65,7 @@ class _$ApiTitleModelCopyWithImpl<$Res>
 
 /// Create a copy of ApiTitleModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? primaryTitle = null,Object? startYear = freezed,Object? plot = freezed,Object? primaryImage = freezed,Object? rating = freezed,Object? directors = null,Object? stars = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? primaryTitle = null,Object? startYear = freezed,Object? plot = freezed,Object? primaryImage = freezed,Object? rating = freezed,Object? genres = null,Object? directors = null,Object? stars = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,primaryTitle: null == primaryTitle ? _self.primaryTitle : primaryTitle // ignore: cast_nullable_to_non_nullable
@@ -73,7 +73,8 @@ as String,startYear: freezed == startYear ? _self.startYear : startYear // ignor
 as int?,plot: freezed == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
 as String?,primaryImage: freezed == primaryImage ? _self.primaryImage : primaryImage // ignore: cast_nullable_to_non_nullable
 as ApiImageModel?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as ApiRatingModel?,directors: null == directors ? _self.directors : directors // ignore: cast_nullable_to_non_nullable
+as ApiRatingModel?,genres: null == genres ? _self.genres : genres // ignore: cast_nullable_to_non_nullable
+as List<String>,directors: null == directors ? _self.directors : directors // ignore: cast_nullable_to_non_nullable
 as List<ApiPersonModel>,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
 as List<ApiPersonModel>,
   ));
@@ -184,10 +185,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<String> genres,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ApiTitleModel() when $default != null:
-return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.directors,_that.stars);case _:
+return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.genres,_that.directors,_that.stars);case _:
   return orElse();
 
 }
@@ -205,10 +206,10 @@ return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.pri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<String> genres,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)  $default,) {final _that = this;
 switch (_that) {
 case _ApiTitleModel():
-return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.directors,_that.stars);case _:
+return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.genres,_that.directors,_that.stars);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -225,10 +226,10 @@ return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.pri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String primaryTitle,  int? startYear,  String? plot,  ApiImageModel? primaryImage,  ApiRatingModel? rating,  List<String> genres,  List<ApiPersonModel> directors,  List<ApiPersonModel> stars)?  $default,) {final _that = this;
 switch (_that) {
 case _ApiTitleModel() when $default != null:
-return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.directors,_that.stars);case _:
+return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.primaryImage,_that.rating,_that.genres,_that.directors,_that.stars);case _:
   return null;
 
 }
@@ -240,7 +241,7 @@ return $default(_that.id,_that.primaryTitle,_that.startYear,_that.plot,_that.pri
 @JsonSerializable()
 
 class _ApiTitleModel implements ApiTitleModel {
-  const _ApiTitleModel({required this.id, required this.primaryTitle, this.startYear, this.plot, this.primaryImage, this.rating, final  List<ApiPersonModel> directors = const [], final  List<ApiPersonModel> stars = const []}): _directors = directors,_stars = stars;
+  const _ApiTitleModel({required this.id, required this.primaryTitle, this.startYear, this.plot, this.primaryImage, this.rating, final  List<String> genres = const [], final  List<ApiPersonModel> directors = const [], final  List<ApiPersonModel> stars = const []}): _genres = genres,_directors = directors,_stars = stars;
   factory _ApiTitleModel.fromJson(Map<String, dynamic> json) => _$ApiTitleModelFromJson(json);
 
 @override final  String id;
@@ -249,6 +250,13 @@ class _ApiTitleModel implements ApiTitleModel {
 @override final  String? plot;
 @override final  ApiImageModel? primaryImage;
 @override final  ApiRatingModel? rating;
+ final  List<String> _genres;
+@override@JsonKey() List<String> get genres {
+  if (_genres is EqualUnmodifiableListView) return _genres;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_genres);
+}
+
  final  List<ApiPersonModel> _directors;
 @override@JsonKey() List<ApiPersonModel> get directors {
   if (_directors is EqualUnmodifiableListView) return _directors;
@@ -277,16 +285,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApiTitleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.primaryTitle, primaryTitle) || other.primaryTitle == primaryTitle)&&(identical(other.startYear, startYear) || other.startYear == startYear)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.primaryImage, primaryImage) || other.primaryImage == primaryImage)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other._directors, _directors)&&const DeepCollectionEquality().equals(other._stars, _stars));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApiTitleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.primaryTitle, primaryTitle) || other.primaryTitle == primaryTitle)&&(identical(other.startYear, startYear) || other.startYear == startYear)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.primaryImage, primaryImage) || other.primaryImage == primaryImage)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other._genres, _genres)&&const DeepCollectionEquality().equals(other._directors, _directors)&&const DeepCollectionEquality().equals(other._stars, _stars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,primaryTitle,startYear,plot,primaryImage,rating,const DeepCollectionEquality().hash(_directors),const DeepCollectionEquality().hash(_stars));
+int get hashCode => Object.hash(runtimeType,id,primaryTitle,startYear,plot,primaryImage,rating,const DeepCollectionEquality().hash(_genres),const DeepCollectionEquality().hash(_directors),const DeepCollectionEquality().hash(_stars));
 
 @override
 String toString() {
-  return 'ApiTitleModel(id: $id, primaryTitle: $primaryTitle, startYear: $startYear, plot: $plot, primaryImage: $primaryImage, rating: $rating, directors: $directors, stars: $stars)';
+  return 'ApiTitleModel(id: $id, primaryTitle: $primaryTitle, startYear: $startYear, plot: $plot, primaryImage: $primaryImage, rating: $rating, genres: $genres, directors: $directors, stars: $stars)';
 }
 
 
@@ -297,7 +305,7 @@ abstract mixin class _$ApiTitleModelCopyWith<$Res> implements $ApiTitleModelCopy
   factory _$ApiTitleModelCopyWith(_ApiTitleModel value, $Res Function(_ApiTitleModel) _then) = __$ApiTitleModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String primaryTitle, int? startYear, String? plot, ApiImageModel? primaryImage, ApiRatingModel? rating, List<ApiPersonModel> directors, List<ApiPersonModel> stars
+ String id, String primaryTitle, int? startYear, String? plot, ApiImageModel? primaryImage, ApiRatingModel? rating, List<String> genres, List<ApiPersonModel> directors, List<ApiPersonModel> stars
 });
 
 
@@ -314,7 +322,7 @@ class __$ApiTitleModelCopyWithImpl<$Res>
 
 /// Create a copy of ApiTitleModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? primaryTitle = null,Object? startYear = freezed,Object? plot = freezed,Object? primaryImage = freezed,Object? rating = freezed,Object? directors = null,Object? stars = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? primaryTitle = null,Object? startYear = freezed,Object? plot = freezed,Object? primaryImage = freezed,Object? rating = freezed,Object? genres = null,Object? directors = null,Object? stars = null,}) {
   return _then(_ApiTitleModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,primaryTitle: null == primaryTitle ? _self.primaryTitle : primaryTitle // ignore: cast_nullable_to_non_nullable
@@ -322,7 +330,8 @@ as String,startYear: freezed == startYear ? _self.startYear : startYear // ignor
 as int?,plot: freezed == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
 as String?,primaryImage: freezed == primaryImage ? _self.primaryImage : primaryImage // ignore: cast_nullable_to_non_nullable
 as ApiImageModel?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as ApiRatingModel?,directors: null == directors ? _self._directors : directors // ignore: cast_nullable_to_non_nullable
+as ApiRatingModel?,genres: null == genres ? _self._genres : genres // ignore: cast_nullable_to_non_nullable
+as List<String>,directors: null == directors ? _self._directors : directors // ignore: cast_nullable_to_non_nullable
 as List<ApiPersonModel>,stars: null == stars ? _self._stars : stars // ignore: cast_nullable_to_non_nullable
 as List<ApiPersonModel>,
   ));
