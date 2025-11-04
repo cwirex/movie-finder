@@ -1,3 +1,19 @@
 {
-  "cmake.sourceDirectory": "/Users/matt/development/flutter_movie_finder/flutter_movie_finder/linux"
+    // Hide generated files from explorer
+    "files.associations": {
+        "*.freezed.dart": "dart",
+        "*.g.dart": "dart"
+    },
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "*.dart": "$(capture).g.dart, $(capture).freezed.dart"
+    },
+    "explorer.fileNesting.expand": false,
+    
+    // Auto-format on save
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    }
 }

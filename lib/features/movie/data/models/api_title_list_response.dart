@@ -1,0 +1,18 @@
+import 'package:flutter_movie_finder/features/movie/data/models/api_title_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'api_title_list_response.freezed.dart';
+part 'api_title_list_response.g.dart';
+
+@freezed
+abstract class ApiTitleListResponse with _$ApiTitleListResponse {
+  // This model perfectly fits both /search/titles AND /titles
+  const factory ApiTitleListResponse({
+    required List<ApiTitleModel> titles,
+    int? totalCount,
+    String? nextPageToken,
+  }) = _ApiTitleListResponse;
+
+  factory ApiTitleListResponse.fromJson(Map<String, dynamic> json) =>
+      _$ApiTitleListResponseFromJson(json);
+}
