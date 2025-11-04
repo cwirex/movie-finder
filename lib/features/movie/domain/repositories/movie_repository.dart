@@ -1,4 +1,5 @@
 import 'package:flutter_movie_finder/features/movie/domain/entities/movie.dart';
+import 'package:flutter_movie_finder/features/movie/domain/entities/movie_details.dart';
 import 'package:result_dart/result_dart.dart';
 
 /// Repository interface for movie-related operations.
@@ -8,5 +9,5 @@ import 'package:result_dart/result_dart.dart';
 abstract interface class MovieRepository {
   AsyncResult<List<Movie>> getTopRatedMovies();
   AsyncResult<List<Movie>> searchMovies(String query);
-  AsyncResult<Movie> getMovieDetails(String movieId);
+  AsyncResult<MovieDetails> getMovieDetails(String movieId);
 }

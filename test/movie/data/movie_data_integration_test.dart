@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_movie_finder/core/api/api_config.dart';
 import 'package:flutter_movie_finder/features/movie/data/data_sources/movie_remote_data_source_impl.dart';
 import 'package:flutter_movie_finder/features/movie/data/repositories/movie_repository_impl.dart';
+import 'package:flutter_movie_finder/features/movie/domain/entities/movie.dart';
+import 'package:flutter_movie_finder/features/movie/domain/entities/movie_details.dart';
 import 'package:flutter_movie_finder/features/movie/domain/repositories/movie_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -76,8 +78,11 @@ void main() {
       expect(result.isSuccess(), true);
 
       result.fold((success) {
+        expect(success, isA<Movie>());
+        expect(success, isA<MovieDetails>());
         expect(success.id, knownMovieId);
         expect(success.title, isNotEmpty);
+        expect(success.genres, isNotEmpty);
       }, (failure) => fail('Should not fail: ${failure.toString()}'));
     });
 
