@@ -54,11 +54,13 @@ final class MovieDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
 String _$movieDioHash() => r'f2d67c7fe02ef34c8afeabf6fd796586366144b9';
 
 /// Provides an instance of [MovieRemoteDataSourceImpl]
+/// This provider depends on [movieDioProvider] to get the Dio client.
 
 @ProviderFor(movieRemoteDataSource)
 const movieRemoteDataSourceProvider = MovieRemoteDataSourceProvider._();
 
 /// Provides an instance of [MovieRemoteDataSourceImpl]
+/// This provider depends on [movieDioProvider] to get the Dio client.
 
 final class MovieRemoteDataSourceProvider
     extends
@@ -69,6 +71,7 @@ final class MovieRemoteDataSourceProvider
         >
     with $Provider<MovieRemoteDataSource> {
   /// Provides an instance of [MovieRemoteDataSourceImpl]
+  /// This provider depends on [movieDioProvider] to get the Dio client.
   const MovieRemoteDataSourceProvider._()
     : super(
         from: null,
@@ -104,4 +107,4 @@ final class MovieRemoteDataSourceProvider
 }
 
 String _$movieRemoteDataSourceHash() =>
-    r'679a585b2b1bac8dd4df16595a4e60bdc41a3fd5';
+    r'61bada17d42622fc35d15e87507243a656479765';

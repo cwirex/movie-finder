@@ -18,7 +18,10 @@ Dio movieDio(Ref ref) {
 }
 
 /// Provides an instance of [MovieRemoteDataSourceImpl]
+/// This provider depends on [movieDioProvider] to get the Dio client.
 @riverpod
 MovieRemoteDataSource movieRemoteDataSource(Ref ref) {
-  return MovieRemoteDataSourceImpl(ref.watch(movieDioProvider));
+  final dio = ref.watch(movieDioProvider);
+
+  return MovieRemoteDataSourceImpl(dio);
 }
