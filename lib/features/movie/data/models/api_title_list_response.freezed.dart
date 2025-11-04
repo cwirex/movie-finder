@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ApiTitleListResponse {
 
- List<ApiTitleModel> get titles; int? get totalCount; String? get nextPageToken;
+ List<ApiTitleModel> get titles;// Default empty list handles null/omitted API responses
+ int? get totalCount; String? get nextPageToken;
 /// Create a copy of ApiTitleListResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -211,16 +212,17 @@ return $default(_that.titles,_that.totalCount,_that.nextPageToken);case _:
 @JsonSerializable()
 
 class _ApiTitleListResponse implements ApiTitleListResponse {
-  const _ApiTitleListResponse({required final  List<ApiTitleModel> titles, this.totalCount, this.nextPageToken}): _titles = titles;
+  const _ApiTitleListResponse({final  List<ApiTitleModel> titles = const [], this.totalCount, this.nextPageToken}): _titles = titles;
   factory _ApiTitleListResponse.fromJson(Map<String, dynamic> json) => _$ApiTitleListResponseFromJson(json);
 
  final  List<ApiTitleModel> _titles;
-@override List<ApiTitleModel> get titles {
+@override@JsonKey() List<ApiTitleModel> get titles {
   if (_titles is EqualUnmodifiableListView) return _titles;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_titles);
 }
 
+// Default empty list handles null/omitted API responses
 @override final  int? totalCount;
 @override final  String? nextPageToken;
 

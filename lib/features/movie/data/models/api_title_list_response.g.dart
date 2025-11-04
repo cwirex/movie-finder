@@ -9,9 +9,11 @@ part of 'api_title_list_response.dart';
 _ApiTitleListResponse _$ApiTitleListResponseFromJson(
   Map<String, dynamic> json,
 ) => _ApiTitleListResponse(
-  titles: (json['titles'] as List<dynamic>)
-      .map((e) => ApiTitleModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  titles:
+      (json['titles'] as List<dynamic>?)
+          ?.map((e) => ApiTitleModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
   totalCount: (json['totalCount'] as num?)?.toInt(),
   nextPageToken: json['nextPageToken'] as String?,
 );
