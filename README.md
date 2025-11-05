@@ -86,7 +86,7 @@ The application has been tested on both iOS and Android.
 1. Clone the repository:  
 
    ```
-   git clone https://github.com/cwirex/movie-finder  
+   git clone https://github.com/cwirex/movie-finder.git  
    cd flutter_movie_finder
    ```
 
@@ -111,13 +111,13 @@ The application has been tested on both iOS and Android.
 ## **Running Tests**
 
 To run all unit, widget, and integration tests, use the following command:
-
+```
 flutter test
-
+```
 ## **Troubleshooting**
 
 If you encounter any issues with your Flutter environment, run:
-
+```
 flutter doctor
-
+```
 This command will help diagnose and fix common setup problems.
