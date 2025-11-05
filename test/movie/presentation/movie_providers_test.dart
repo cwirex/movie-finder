@@ -106,12 +106,12 @@ void main() {
       ),
     ];
 
-    test('should initialize with empty list', () async {
+    test('should initialize with null (no search)', () async {
       // Act
       final result = await container.read(movieSearchProvider.future);
 
       // Assert
-      expect(result, isEmpty);
+      expect(result, isNull);
     });
 
     test('should search movies successfully', () async {
@@ -131,14 +131,14 @@ void main() {
       verify(() => mockRepository.searchMovies(query)).called(1);
     });
 
-    test('should handle empty query by resetting to empty list', () async {
+    test('should handle empty query by resetting to null', () async {
       // Act
       final notifier = container.read(movieSearchProvider.notifier);
       await notifier.searchMovies('');
 
       // Assert
       final state = container.read(movieSearchProvider);
-      expect(state.value, isEmpty);
+      expect(state.value, isNull);
       verifyNever(() => mockRepository.searchMovies(any()));
     });
 

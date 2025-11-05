@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_movie_finder/features/movie/presentation/providers/movie_display_provider.dart';
 import 'package:flutter_movie_finder/features/movie/presentation/providers/movie_providers.dart';
 import 'package:flutter_movie_finder/features/movie/presentation/screens/movie_details_screen.dart';
 import 'package:flutter_movie_finder/features/movie/presentation/widgets/movie_list_tile.dart';
+import 'package:flutter_movie_finder/features/movie/presentation/widgets/movie_results_heading.dart';
 import 'package:flutter_movie_finder/features/movie/presentation/widgets/movie_search_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,21 +15,25 @@ class MovieSearchScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final moviesState = ref.watch(movieDisplayProvider);
+    final searchState = ref.watch(movieSearchProvider);
 
+    // Build the main UI
     return Scaffold(
       appBar: AppBar(title: const Text('Movie Finder')),
       body: Column(
         children: [
           // Search bar
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 12.0),
-            child: MovieSearchBar(),
-          ),
+          const Padding(padding: EdgeInsets.all(16.0), child: MovieSearchBar()),
+
+          // Heading for results
+          const MovieResultsHeading(),
+          const SizedBox(height: 4.0),
+
+          // Movie list
           Expanded(
             child: moviesState.when(
               data: (movies) {
                 // Handle empty search results
-                final searchState = ref.watch(movieSearchProvider);
                 if (movies.isEmpty &&
                     searchState.hasValue &&
                     searchState.value != null) {
@@ -42,6 +48,8 @@ class MovieSearchScreen extends ConsumerWidget {
                   itemCount: movies.length,
                   itemBuilder: (context, index) {
                     final movie = movies[index];
+
+                    // Movie list tile with navigation to details screen
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 16.0),
                       child: MovieListTile(

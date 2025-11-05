@@ -3,24 +3,9 @@ import 'package:flutter_movie_finder/features/movie/domain/entities/movie.dart';
 import 'package:flutter_movie_finder/features/movie/domain/entities/movie_details.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'repository_providers.dart'; // Import the repository provider
+import 'repository_providers.dart';
 
 part 'movie_providers.g.dart';
-
-/// State provider for displaying movies in the UI.
-/// - It decides between showing search results or top-rated movies.
-@riverpod
-Future<List<Movie>> movieDisplay(Ref ref) async {
-  final searchState = ref.watch(movieSearchProvider);
-
-  // If there are search results, show them
-  if (searchState.hasValue && searchState.value != null) {
-    return searchState.value!;
-  }
-
-  // Otherwise, fall back to top-rated movies
-  return await ref.watch(topRatedMoviesProvider.future);
-}
 
 /// State provider for the list of top-rated movies.
 /// - It automatically fetches the data on first read.

@@ -8,53 +8,6 @@ part of 'movie_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// State provider for displaying movies in the UI.
-/// - It decides between showing search results or top-rated movies.
-
-@ProviderFor(movieDisplay)
-const movieDisplayProvider = MovieDisplayProvider._();
-
-/// State provider for displaying movies in the UI.
-/// - It decides between showing search results or top-rated movies.
-
-final class MovieDisplayProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Movie>>,
-          List<Movie>,
-          FutureOr<List<Movie>>
-        >
-    with $FutureModifier<List<Movie>>, $FutureProvider<List<Movie>> {
-  /// State provider for displaying movies in the UI.
-  /// - It decides between showing search results or top-rated movies.
-  const MovieDisplayProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'movieDisplayProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$movieDisplayHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<List<Movie>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<Movie>> create(Ref ref) {
-    return movieDisplay(ref);
-  }
-}
-
-String _$movieDisplayHash() => r'b2c42ed51f6d66510ce9a32e4ed2fbefcc9b19ca';
-
 /// State provider for the list of top-rated movies.
 /// - It automatically fetches the data on first read.
 /// - Keep alive to cache the data.
