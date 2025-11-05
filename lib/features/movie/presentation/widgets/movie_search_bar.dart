@@ -1,3 +1,4 @@
+// lib/features/movie/presentation/widgets/movie_search_bar.dart
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,9 @@ class MovieSearchBar extends HookConsumerWidget {
     final controller = useTextEditingController();
     final debounceTimer = useRef<Timer?>(null);
 
+    // Listen to the controller to rebuild and show/hide the clear button
+    final text = useValueListenable(controller);
+
     // Set up a listener on the text controller to handle debounced search
     useEffect(() {
       void listener() {
@@ -27,7 +31,12 @@ class MovieSearchBar extends HookConsumerWidget {
         // Start a new timer
         debounceTimer.value = Timer(const Duration(milliseconds: 500), () {
           // Trigger the search after the debounce period
-          ref.read(movieSearchProvider.notifier).searchMovies(controller.text);
+          // Check if mounted before reading provider (good practice)
+          if (context.mounted) {
+            ref
+                .read(movieSearchProvider.notifier)
+                .searchMovies(controller.text);
+          }
         });
       }
 
@@ -39,20 +48,28 @@ class MovieSearchBar extends HookConsumerWidget {
         controller.removeListener(listener);
         debounceTimer.value?.cancel();
       };
-    }, []);
+    }, [controller, ref]); // Dependencies for the useEffect
 
     // Build the search bar UI
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        controller: controller,
-        decoration: InputDecoration(
-          hintText: 'Search for a movie...',
-          prefixIcon: const Icon(Icons.search),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(30.0)),
-          filled: true,
-          fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
+    return TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        hintText: 'Search for a movie...',
+        prefixIcon: const Icon(Icons.search),
+        // Add a clear button that appears when text is entered
+        suffixIcon: text.text.isEmpty
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  controller.clear();
+                  // The listener will automatically trigger the search
+                  // with an empty query, resetting the state.
+                },
+              ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(30.0)),
+        filled: true,
+        fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       ),
     );
   }
